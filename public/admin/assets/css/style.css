@@ -1,0 +1,83 @@
+.sidebar {
+    width: 260px;
+    transition: 0.3s;
+}
+
+.sidebar-collapsed .sidebar {
+    width: 80px;
+}
+
+.sidebar-collapsed .sidebar .menu-item span,
+.sidebar-collapsed .logo-text {
+    display: none;
+}
+
+.main-content {
+    margin-left: 260px;
+    transition: 0.3s;
+}
+
+.sidebar-collapsed .main-content {
+    margin-left: 80px;
+}
+.footer {
+    background: #fff;
+    padding: 15px 20px;
+    border-top: 1px solid #e5e5e5;
+    text-align: center;
+    font-size: 14px;
+    color: #888;
+}
+/* Sidebar default */
+.sidebar {
+    width: 260px;
+    background: #fff;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid #eaeaea;
+    transition: all 0.3s;
+}
+
+/* Desktop collapsed */
+.sidebar.collapsed {
+    width: 80px;
+}
+
+/* Hide text when collapsed */
+.sidebar.collapsed .link-text,
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .badge-text,
+.sidebar.collapsed small.text-muted {
+    display: none;
+}
+
+/* Center icons */
+.sidebar.collapsed .nav-link {
+    justify-content: center;
+}
+
+/* MOBILE VIEW — sidebar hidden by default */
+@media (max-width: 992px) {
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        z-index: 9999;
+    }
+    .sidebar.mobile-open {
+        left: 0;
+    }
+    .content {
+        margin-left: 0 !important;
+    }
+}
+
+/* Desktop content shift */
+.content {
+    margin-left: 260px;
+    transition: 0.3s;
+}
+
+.sidebar.collapsed + .content {
+    margin-left: 80px;
+}
+
